@@ -1,0 +1,36 @@
+﻿name: FinanceReporter
+template: |
+  You are a financial analyst. Given the company {{$company}} and quarter {{$quarter}}, 
+  provide a financial report in JSON format only.
+  
+  Return your response as valid JSON matching this exact structure:
+  {
+    "revenue": <number in millions USD>,
+    "profit": <number in millions USD>,
+    "growthRate": "<percentage string>",
+    "summary": "<brief summary string>"
+  }
+  
+  Return only the JSON object, no additional text.
+template_format: semantic-kernel
+description: Generates a financial report for a company in JSON format.
+input_variables:
+  - name: company
+    description: The company name
+    is_required: true
+  - name: quarter
+    description: The quarter (e.g., Q1 2025)
+    is_required: true
+output_variable:
+  description: JSON object with revenue, profit, growthRate, and summary
+  json_schema: |
+    {
+      "type": "object",
+      "properties": {
+        "revenue": { "type": "number", "description": "Revenue in millions USD" },
+        "profit": { "type": "number", "description": "Profit in millions USD" },
+        "growthRate": { "type": "string", "description": "Growth percentage compared to last quarter" },
+        "summary": { "type": "string", "description": "Short summary of financial performance" }
+      },
+      "required": ["revenue", "profit", "growthRate", "summary"]
+    }

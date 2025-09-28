@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "SKAgentTemplate": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "OPENAI_API_KEY": "",
+        "AZURE_OPENAI_ENDPOINT": ""
+      }
+    }
+  }
+}
